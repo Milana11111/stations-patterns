@@ -1,19 +1,25 @@
 package by.bch.stations;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 /** Выдаёт короткое описание станции. */
 public class StationDescriber {
 
-    // ВАРИАНТ 2. Поведение зависит от типа через if. Нужно заменить на полиморфизм
-    // (подклассы станций и фабрика) или шаблон Strategy.
+    private final Map<StationType, String> descriptions = new EnumMap<>(StationType.class);
+
+    public StationDescriber() {
+        descriptions.put(StationType.PASSENGER, "пассажирская станция, посадка и высадка");
+        descriptions.put(StationType.FREIGHT, "грузовая станция, погрузка и выгрузка");
+        descriptions.put(StationType.SORTING, "сортировочная станция, формирование составов");
+        descriptions.put(StationType.TECHNICAL, "техническая станция, ремонт и осмотр составов");
+    }
+
     public String describe(Station station) {
-        if (station.getType() == StationType.PASSENGER) {
-            return station.getName() + ": пассажирская станция, посадка и высадка";
-        } else if (station.getType() == StationType.FREIGHT) {
-            return station.getName() + ": грузовая станция, погрузка и выгрузка";
-        } else if (station.getType() == StationType.SORTING) {
-            return station.getName() + ": сортировочная станция, формирование составов";
-        } else {
+        String desc = descriptions.get(station.getType());
+        if (desc == null) {
             throw new IllegalArgumentException("Неизвестный тип");
         }
+        return station.getName() + ": " + desc;
     }
 }
